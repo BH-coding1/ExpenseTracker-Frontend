@@ -1,20 +1,38 @@
 import { PlusCircle, TrendingUp, TrendingDown, PiggyBank } from "lucide-react";
+import { fetchStats } from "@/lib/fetchStats";
+import { queryOptions,useSuspenseQuery } from "@tanstack/react-query";
+
+
+const StatsQueryOptions = () =>
+  queryOptions({
+    queryKey: ["stats"],
+    queryFn: () => fetchStats(),
+    
+  });
 
 const TotalsCard = ({ type }: { type: "Inc" | "Exp" | "Sav" }) => {
+  const { data } = useSuspenseQuery(StatsQueryOptions());
+
+  
+  const { totalIncome, totalExpenses, totalSavings } = data;
+
   // Decide styling & labels based on type
-  let title, color, icon, subtext;
+  let title, color, icon,total, subtext;
 
   if (type === "Inc") {
+    total = totalIncome
     title = "Total Income";
     color = "green";
     icon = <TrendingUp className="w-5 h-5 text-green-600" />;
     subtext = "All-time Earnings";
   } else if (type === "Exp") {
+    total = totalExpenses
     title = "Total Expense";
     color = "red";
     icon = <TrendingDown className="w-5 h-5 text-red-600" />;
     subtext = "All-time Deductions";
   } else if (type === "Sav") {
+    total = totalSavings
     title = "Total Savings";
     color = "blue";
     icon = <PiggyBank className="w-5 h-5 text-blue-600" />;
@@ -32,7 +50,7 @@ const TotalsCard = ({ type }: { type: "Inc" | "Exp" | "Sav" }) => {
       </div>
 
       {/* Main number */}
-      <p className={`text-4xl font-bold text-${color}-600`}>$100.00</p>
+      <p className={`text-4xl font-bold text-${color}-600`}>${total}</p>
 
       {/* Subtext */}
       <div className="flex items-center gap-2 text-sm">

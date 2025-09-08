@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SavingsIndexRouteImport } from './routes/savings/index'
 import { Route as IncomeIndexRouteImport } from './routes/Income/index'
 import { Route as ExpensesIndexRouteImport } from './routes/Expenses/index'
+import { Route as authRegisterIndexRouteImport } from './routes/(auth)/Register/index'
+import { Route as authLoginIndexRouteImport } from './routes/(auth)/Login/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +36,32 @@ const ExpensesIndexRoute = ExpensesIndexRouteImport.update({
   path: '/Expenses/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const authRegisterIndexRoute = authRegisterIndexRouteImport.update({
+  id: '/(auth)/Register/',
+  path: '/Register/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const authLoginIndexRoute = authLoginIndexRouteImport.update({
+  id: '/(auth)/Login/',
+  path: '/Login/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/Expenses': typeof ExpensesIndexRoute
   '/Income': typeof IncomeIndexRoute
   '/savings': typeof SavingsIndexRoute
+  '/Login': typeof authLoginIndexRoute
+  '/Register': typeof authRegisterIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/Expenses': typeof ExpensesIndexRoute
   '/Income': typeof IncomeIndexRoute
   '/savings': typeof SavingsIndexRoute
+  '/Login': typeof authLoginIndexRoute
+  '/Register': typeof authRegisterIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,22 @@ export interface FileRoutesById {
   '/Expenses/': typeof ExpensesIndexRoute
   '/Income/': typeof IncomeIndexRoute
   '/savings/': typeof SavingsIndexRoute
+  '/(auth)/Login/': typeof authLoginIndexRoute
+  '/(auth)/Register/': typeof authRegisterIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/Expenses' | '/Income' | '/savings'
+  fullPaths: '/' | '/Expenses' | '/Income' | '/savings' | '/Login' | '/Register'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/Expenses' | '/Income' | '/savings'
-  id: '__root__' | '/' | '/Expenses/' | '/Income/' | '/savings/'
+  to: '/' | '/Expenses' | '/Income' | '/savings' | '/Login' | '/Register'
+  id:
+    | '__root__'
+    | '/'
+    | '/Expenses/'
+    | '/Income/'
+    | '/savings/'
+    | '/(auth)/Login/'
+    | '/(auth)/Register/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +92,8 @@ export interface RootRouteChildren {
   ExpensesIndexRoute: typeof ExpensesIndexRoute
   IncomeIndexRoute: typeof IncomeIndexRoute
   SavingsIndexRoute: typeof SavingsIndexRoute
+  authLoginIndexRoute: typeof authLoginIndexRoute
+  authRegisterIndexRoute: typeof authRegisterIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +126,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpensesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(auth)/Register/': {
+      id: '/(auth)/Register/'
+      path: '/Register'
+      fullPath: '/Register'
+      preLoaderRoute: typeof authRegisterIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(auth)/Login/': {
+      id: '/(auth)/Login/'
+      path: '/Login'
+      fullPath: '/Login'
+      preLoaderRoute: typeof authLoginIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +148,8 @@ const rootRouteChildren: RootRouteChildren = {
   ExpensesIndexRoute: ExpensesIndexRoute,
   IncomeIndexRoute: IncomeIndexRoute,
   SavingsIndexRoute: SavingsIndexRoute,
+  authLoginIndexRoute: authLoginIndexRoute,
+  authRegisterIndexRoute: authRegisterIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

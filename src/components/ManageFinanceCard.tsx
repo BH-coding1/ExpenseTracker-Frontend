@@ -1,5 +1,7 @@
 import { MinusCircle, PlusCircle, PiggyBank } from "lucide-react";
 import AddIncomeModal from "@/components/AddIncomeModal.tsx";
+import AddSavingsModal from "@/components/AddSavingsModal.tsx";
+import AddExpenseModal from "@/components/AddExpenseModal.tsx";
 const ManageFinanceCard = ({ type }: { type: "Inc" | "Exp" | "Sav" }) => {
   let title, gradientColor, buttonLabel, icon, buttonAction;
 
@@ -8,25 +10,32 @@ const ManageFinanceCard = ({ type }: { type: "Inc" | "Exp" | "Sav" }) => {
     buttonAction = () => {
       (document.getElementById("add_income_modal") as HTMLDialogElement).showModal();
     };
-    gradientColor = "green";
+    gradientColor = "to-green-500";
     buttonLabel = "Add Income";
     icon = <PlusCircle className="w-5 h-5" />;
+
   } else if (type === "Exp") {
     title = "Manage Expense";
-    gradientColor = "red";
+    gradientColor = "to-red-500";
     buttonLabel = "Add Expense";
     icon = <MinusCircle className="w-5 h-5" />;
+    buttonAction = () => {
+      (document.getElementById("add_expense_modal") as HTMLDialogElement).showModal();
+    };
   } else {
     title = "Manage Savings";
-    gradientColor = "blue";
+    gradientColor = "to-blue-500";
     buttonLabel = "Add Savings";
     icon = <PiggyBank className="w-5 h-5" />;
+    buttonAction = () => {
+      (document.getElementById("add_savings_modal") as HTMLDialogElement).showModal();
+    };
   }
 
   return (
     <>
     <div
-      className={`rounded-2xl bg-gradient-to-r from-black to-${gradientColor}-500 text-white shadow-sm p-6 flex items-center justify-between`}
+      className={`rounded-2xl bg-gradient-to-r from-black ${gradientColor} text-white shadow-sm p-6 flex items-center justify-between`}
     >
       <div>
         <h2 className="text-2xl font-semibold">{title}</h2>
@@ -39,7 +48,7 @@ const ManageFinanceCard = ({ type }: { type: "Inc" | "Exp" | "Sav" }) => {
         {buttonLabel}
       </button>
     </div>
-     {type === "Inc" && <AddIncomeModal />}
+     {type === "Inc" && <AddIncomeModal /> || type === 'Exp' && <AddExpenseModal/> || type === 'Sav' && <AddSavingsModal/> }
       </>
   );
 };

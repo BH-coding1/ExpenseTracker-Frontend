@@ -5,18 +5,22 @@ import {
   BanknoteArrowUp,
   BanknoteArrowDown,
 } from "lucide-react";
-
+import { useAuth } from "@/context/authcontext";
 const SideBar = () => {
+  const {user,logout} = useAuth()
   return (
-    <div className="drawer-side bg-white shadow-xl flex flex-col justify-between">
+    <>
+    
+    {user && (<div className="drawer-side bg-white shadow-xl flex flex-col justify-between">
       <label htmlFor="my-drawer-2" className="drawer-overlay"></label>
 
       {/* User section */}
+      
       <div className="p-4 flex items-center gap-3 border-b">
         <div className="w-10 h-10 rounded-full bg-blue-200 flex items-center justify-center text-blue-700 font-semibold">
-          U
+          {user?.name?.slice(0,1) || "U"}
         </div>
-        <p className="font-semibold text-gray-800">Username</p>
+        <p className="font-semibold text-gray-800">{user?.name || ''} </p>
       </div>
 
       {/* Nav links */}
@@ -44,10 +48,18 @@ const SideBar = () => {
       </ul>
 
       {/* Logout */}
-      <div className="p-4 border-t">
-        <button className="btn w-full">Logout</button>
+      {user && (
+        <div className="p-4 border-t">
+        <button onClick={()=>logout()} className="btn w-full">Logout</button>
       </div>
-    </div>
+    
+      )}
+     </div>)}
+    
+    
+    
+    
+     </> 
   );
 };
 

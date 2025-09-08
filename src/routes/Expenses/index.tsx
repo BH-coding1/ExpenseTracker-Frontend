@@ -1,35 +1,65 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { PlusCircle, TrendingDown } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import Layout from "../../components/Layout";
-import ManangeFinanceCard from "@/components/ManageFinanceCard.tsx";
+import ManageFinanceCard from "@/components/ManageFinanceCard.tsx";
 import TotalsCard from "@/components/TotalsCard.tsx";
 import ExpenseTable from "@/components/ExpenseTable";
-export const Route = createFileRoute("/Expenses/")({
-  component: RouteComponent,
-});
+import { useAuth } from "@/context/authcontext.tsx";
+import { useNavigate } from "@tanstack/react-router";
+import api from "@/lib/axios.ts";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
+// ProtectedRoute wrapper
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  if (!user) {
+    navigate({ to: "/login" });
+    return null;
+  }
+
+  return <>{children}</>;
+};
+
+// Fetch expenses
+const fetchExpenses = async () => {
+  const res = await api.get("/expense", { withCredentials: true });
+  return res.data;
+};
+
+// Query options
+const expenseQueryOptions = () =>
+  queryOptions({
+    queryKey: ["expenses"],
+    queryFn: () => fetchExpenses(),
+  });
+
+// Expenses route component
 function RouteComponent() {
-  const data = [
-    {
-      id: "1",
-      description: "idk",
-      category: "idk",
-      amount: "200",
-      date: "today",
-    },
-  ];
+  const { data: expenses } = useSuspenseQuery(expenseQueryOptions());
+
   return (
+    
     <Layout>
       {/* Main Card */}
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 px-6 mt-6">
         <TotalsCard type={"Exp"} />
-        {/* Expenses CTA Card */}
-        <ManangeFinanceCard type={"Exp"} />
+        <ManageFinanceCard type={"Exp"} />
       </div>
-      <div className="px-5">
-        <ExpenseTable data={data} />
+
+      {/* Expense table */}
+      <div className="px-5 mt-6">
+        <ExpenseTable data={expenses} />
       </div>
     </Layout>
   );
 }
+
+// Route definition
+export const Route = createFileRoute("/Expenses/")({
+  component: () => (
+    <ProtectedRoute>
+      <RouteComponent />
+    </ProtectedRoute>
+  ),
+});
