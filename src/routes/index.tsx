@@ -22,16 +22,7 @@ interface StatsData {
   balance: number;
 }
 
-const fetchStats = async () => {
-  const res = await api.get("/stats", { withCredentials: true });
-  return res.data;
-};
 
-const StatsQueryOptions = () =>
-  queryOptions({
-    queryKey: ["stats"],
-    queryFn: fetchStats,
-  });
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const auth = useAuth() as unknown as AuthContextType;
@@ -49,7 +40,17 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 export const Route = createFileRoute("/")({
   component: App,
 });
+const fetchStats = async () => {
+  const res = await api.get("/stats", { withCredentials: true });
+  return res.data;
+};
 
+const StatsQueryOptions = () =>
+  queryOptions({
+    queryKey: ["stats"],
+    queryFn: fetchStats,
+  });
+  
 function App() {
   const { data } = useSuspenseQuery(StatsQueryOptions());
 
