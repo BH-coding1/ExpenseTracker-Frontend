@@ -38,7 +38,12 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 };
 
 export const Route = createFileRoute("/")({
-  component: App,
+  component:() =>{
+    <ProtectedRoute>
+      <App/>
+    </ProtectedRoute>
+
+  },
 });
 const fetchStats = async () => {
   const res = await api.get("/stats", { withCredentials: true });
@@ -50,7 +55,7 @@ const StatsQueryOptions = () =>
     queryKey: ["stats"],
     queryFn: fetchStats,
   });
-  
+
 function App() {
   const { data } = useSuspenseQuery(StatsQueryOptions());
 
