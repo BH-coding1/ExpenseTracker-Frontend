@@ -38,12 +38,13 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 };
 
 export const Route = createFileRoute("/")({
-  component:() =>{
+  component:() =>
+    {return(
     <ProtectedRoute>
       <App/>
     </ProtectedRoute>
 
-  },
+  )},
 });
 const fetchStats = async () => {
   const res = await api.get("/stats", { withCredentials: true });
