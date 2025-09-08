@@ -3,7 +3,7 @@ import { getStoredAccessToken,setStoredAccessToken } from './authToken'
 
 
 const api = axios.create({
-    baseURL:'http://localhost:8000/api',
+    baseURL:'https://expensetracker-backend-9m0p.onrender.com/api',
     withCredentials:true,
     headers:{
         'Content-Type':'application/json'
