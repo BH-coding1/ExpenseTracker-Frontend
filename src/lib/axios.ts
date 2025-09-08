@@ -36,7 +36,7 @@ api.interceptors.response.use(
       try {
         // Call refresh endpoint
         const res = await axios.post(
-          "http://localhost:8000/api/auth/refresh",
+          "https://expensetracker-backend-9m0p.onrender.com/api/auth/refresh",
           {},
           { withCredentials: true }
         );
