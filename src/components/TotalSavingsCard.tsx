@@ -1,10 +1,13 @@
-import { fetchStats } from "@/lib/fetchStats";
-import { queryOptions,useSuspenseQuery } from "@tanstack/react-query";
+
+
+interface TotalSavingsCardProps {
+  total: number;
+}
 
 
 
 
-const SavingsCard = ({total}) => {
+const SavingsCard = ({total}:TotalSavingsCardProps) => {
   
   
   return (

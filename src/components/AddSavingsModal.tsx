@@ -2,7 +2,16 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/axios";
 
-const initialFormData = {
+// Define the shape of the form data
+interface SavingsFormData {
+  description: string;
+  category: string;
+  amount: string; // Keeping as string since input type="number" returns string
+  date: string;
+}
+
+// Define the initial form data
+const initialFormData: SavingsFormData = {
   description: "",
   category: "",
   amount: "",
@@ -10,25 +19,25 @@ const initialFormData = {
 };
 
 const AddSavingsModal = () => {
-  const [formData, setFormData] = useState(initialFormData);
+  const [formData, setFormData] = useState<SavingsFormData>(initialFormData);
   const queryClient = useQueryClient();
 
   // Mutation to post savings
   const mutation = useMutation({
-    mutationFn: async (data: typeof initialFormData) => {
+    mutationFn: async (data: SavingsFormData) => {
       const res = await api.post("/savings", data, { withCredentials: true });
       return res.data;
     },
     onSuccess: () => {
-      // Invalidate 'savings' query so the table updates automatically
+      // Invalidate queries to refresh data
       queryClient.invalidateQueries({ queryKey: ["savings"] });
-       queryClient.invalidateQueries({ queryKey: ["stats"] });
+      queryClient.invalidateQueries({ queryKey: ["stats"] });
 
-      // Reset form & close modal
+      // Reset form and close modal
       setFormData(initialFormData);
       const modal = document.getElementById(
         "add_savings_modal"
-      ) as HTMLDialogElement;
+      ) as HTMLDialogElement | null;
       modal?.close();
     },
     onError: (err: any) => {
@@ -40,7 +49,7 @@ const AddSavingsModal = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     mutation.mutate(formData);
   };
@@ -125,7 +134,7 @@ const AddSavingsModal = () => {
                 setFormData(initialFormData);
                 const modal = document.getElementById(
                   "add_savings_modal"
-                ) as HTMLDialogElement;
+                ) as HTMLDialogElement | null;
                 modal?.close();
               }}
             >
@@ -135,7 +144,7 @@ const AddSavingsModal = () => {
               type="submit"
               className="btn rounded-xl px-6 bg-blue-600 border-none text-white hover:bg-blue-700 shadow-md"
             >
-              {mutation.isLoading ? "Adding..." : "Add Savings"}
+              {mutation.isPending ? "Adding..." : "Add Savings"}
             </button>
           </div>
         </form>

@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import api from '@/lib/axios'
-import { useAuth } from '@/context/authcontext'
+
 export const Route = createFileRoute('/(auth)/Register/')({
   component: RouteComponent,
 })

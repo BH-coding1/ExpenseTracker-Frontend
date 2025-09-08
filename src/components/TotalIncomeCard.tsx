@@ -1,6 +1,9 @@
 import { TrendingUp } from "lucide-react";
+interface TotalIncomeCardProps {
+  total: number;
+}
 
-const TotalIncomeCard = ({total}) => {
+const TotalIncomeCard = ({total}:TotalIncomeCardProps) => {
   
   return (
     <div className="rounded-2xl bg-green-50 shadow-lg p-6 flex flex-col justify-between hover:shadow-xl transition">

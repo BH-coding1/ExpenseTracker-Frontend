@@ -2,7 +2,16 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/axios";
 
-const initialFormData = {
+// Define the shape of the form data
+interface IncomeFormData {
+  description: string;
+  category: string;
+  amount: string; // Keeping as string since input type="number" still returns string
+  date: string;
+}
+
+// Define the initial form data
+const initialFormData: IncomeFormData = {
   description: "",
   category: "",
   amount: "",
@@ -10,25 +19,25 @@ const initialFormData = {
 };
 
 const AddIncomeModal = () => {
-  const [formData, setFormData] = useState(initialFormData);
+  const [formData, setFormData] = useState<IncomeFormData>(initialFormData);
   const queryClient = useQueryClient();
 
   // Mutation to post income
   const mutation = useMutation({
-    mutationFn: async (data: typeof initialFormData) => {
+    mutationFn: async (data: IncomeFormData) => {
       const res = await api.post("/income", data, { withCredentials: true });
-      return res.data;
+      return res.data; // Assuming the API returns the created income data
     },
     onSuccess: () => {
-      // Invalidate 'income' query so the table updates automatically
+      // Invalidate queries to refresh data
       queryClient.invalidateQueries({ queryKey: ["income"] });
-       queryClient.invalidateQueries({ queryKey: ["stats"] });
+      queryClient.invalidateQueries({ queryKey: ["stats"] });
 
-      // Reset form & close modal
+      // Reset form and close modal
       setFormData(initialFormData);
       const modal = document.getElementById(
         "add_income_modal"
-      ) as HTMLDialogElement;
+      ) as HTMLDialogElement | null;
       modal?.close();
     },
     onError: (err: any) => {
@@ -40,7 +49,7 @@ const AddIncomeModal = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     mutation.mutate(formData);
   };
@@ -125,7 +134,7 @@ const AddIncomeModal = () => {
                 setFormData(initialFormData);
                 const modal = document.getElementById(
                   "add_income_modal"
-                ) as HTMLDialogElement;
+                ) as HTMLDialogElement | null;
                 modal?.close();
               }}
             >
@@ -135,7 +144,7 @@ const AddIncomeModal = () => {
               type="submit"
               className="btn rounded-xl px-6 bg-green-600 border-none text-white hover:bg-green-700 shadow-md"
             >
-              {mutation.isLoading ? "Adding..." : "Add Income"}
+              {mutation.isPending ? "Adding..." : "Add Income"}
             </button>
           </div>
         </form>
@@ -145,3 +154,4 @@ const AddIncomeModal = () => {
 };
 
 export default AddIncomeModal;
+

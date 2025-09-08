@@ -4,7 +4,7 @@ import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { QueryClient,QueryClientProvider } from '@tanstack/react-query'
 // Import the generated route tree
 import { routeTree } from './routeTree.gen'
-import { AuthProvider,useAuth } from './context/authcontext.tsx'
+import { AuthProvider } from './context/authcontext.tsx'
 import './styles.css'
 import reportWebVitals from './reportWebVitals.ts'
 const queryClient = new QueryClient({

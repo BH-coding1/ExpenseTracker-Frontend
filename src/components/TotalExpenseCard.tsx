@@ -1,8 +1,10 @@
 import { TrendingDown } from "lucide-react";
 
+interface TotalExpenseCardProps {
+  total: number;
+}
 
-const TotalExpenseCard = ({total}) => {
-
+const TotalExpenseCard = ({ total }: TotalExpenseCardProps) => {
   return (
     <div className="rounded-2xl bg-red-50 shadow-lg p-6 flex flex-col justify-between hover:shadow-xl transition">
       <div className="flex items-center justify-between">

@@ -1,6 +1,13 @@
 import { Wallet } from "lucide-react";
 
-const BalanceCard = ({total,income,expense}) => {
+// Define the props interface
+interface BalanceCardProps {
+  total: number;
+  income: number;
+  expense: number;
+}
+
+const BalanceCard = ({ total, income, expense }: BalanceCardProps) => {
   return (
     <div className="rounded-2xl bg-purple-50 shadow-lg p-6 flex flex-col justify-between hover:shadow-xl transition">
       <div className="flex items-center justify-between">
@@ -14,7 +21,6 @@ const BalanceCard = ({total,income,expense}) => {
         </div>
       </div>
 
-      
       <div className="flex justify-between mt-4 text-sm text-gray-500">
         <div>
           <p>Income</p>

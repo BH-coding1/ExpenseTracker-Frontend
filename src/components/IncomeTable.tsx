@@ -5,7 +5,7 @@ import api from "@/lib/axios";
 import EditIncomeModal from "./EditIncomeModal";
 
 type Income = {
-  id: number;
+  _id: number;
   description: string;
   category: string;
   amount: number;

@@ -1,4 +1,4 @@
-import { PlusCircle, TrendingUp, TrendingDown, PiggyBank } from "lucide-react";
+import {  TrendingUp, TrendingDown, PiggyBank } from "lucide-react";
 import { fetchStats } from "@/lib/fetchStats";
 import { queryOptions,useSuspenseQuery } from "@tanstack/react-query";
 

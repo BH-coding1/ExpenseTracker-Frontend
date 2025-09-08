@@ -7,19 +7,23 @@ import { useAuth } from "@/context/authcontext.tsx";
 import { useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import api from "@/lib/axios.ts";
+
+interface AuthContextType {
+  user: { id: string; email: string; name: string } | null;
+}
+
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const { user } = useAuth();
+  const auth = useAuth() as unknown as AuthContextType;
+  const { user } = auth;
   const navigate = useNavigate();
 
   if (!user) {
-    navigate({ to: "/login" });
+    navigate({ to: "/Login" });
     return null;
   }
 
   return <>{children}</>;
 };
-
-
 
 // Fetch savings  data
 const fetchSavings = async () => {
@@ -27,17 +31,14 @@ const fetchSavings = async () => {
   return res.data;
 };
 
-
 const savingsQueryOptions = () =>
   queryOptions({
     queryKey: ["savings"],
     queryFn: () => fetchSavings(),
   });
 
-
 function RouteComponent() {
-  const {data:savings} = useSuspenseQuery(savingsQueryOptions())
-  
+  const { data: savings } = useSuspenseQuery(savingsQueryOptions());
 
   return (
     <Layout>

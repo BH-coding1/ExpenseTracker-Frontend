@@ -5,14 +5,21 @@ import { Link } from "@tanstack/react-router";
 import { useAuth } from "@/context/authcontext.tsx";
 import { setStoredAccessToken } from "@/lib/authToken";
 import { useNavigate } from "@tanstack/react-router";
+
+
+interface AuthContextType {
+  setUser: (user: any) => void; 
+  setAccessToken: (token: string) => void;
+}
+
 const RegisterForm = () => {
-  const navigate = useNavigate()
-  const { setUser, setAccessToken } = useAuth();
+  const auth = useAuth() as AuthContextType; 
+  const { setUser, setAccessToken } = auth;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  
   const mutation = useMutation({
     mutationFn: async (data: { name: string; email: string; password: string }) => {
       const res = await api.post("/auth/register", data, { withCredentials: true });
@@ -22,14 +29,14 @@ const RegisterForm = () => {
       setUser(data.user);
       setAccessToken(data.accessToken);
       setStoredAccessToken(data.accessToken);
-      navigate({to:'/'})
+      navigate({ to: "/" });
     },
     onError: (err: any) => {
       console.error(err.response?.data?.message || err.message);
     },
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     mutation.mutate({ name, email, password });
   };
@@ -90,15 +97,15 @@ const RegisterForm = () => {
 
           <button
             type="submit"
-            disabled={mutation.isLoading}
+            disabled={mutation.isPending}
             className="bg-green-600 hover:bg-green-700 text-white py-4 rounded-xl font-bold text-lg transition"
           >
-            {mutation.isLoading ? "Registering..." : "Register"}
+            {mutation.isPending ? "Registering..." : "Register"}
           </button>
 
           <p className="text-center text-gray-700 text-lg">
             Already have an account?{" "}
-            <Link to="/login" className="text-green-600 font-semibold hover:underline">
+            <Link to="/Login" className="text-green-600 font-semibold hover:underline">
               Login
             </Link>
           </p>
@@ -109,5 +116,4 @@ const RegisterForm = () => {
 };
 
 export default RegisterForm;
-
 
